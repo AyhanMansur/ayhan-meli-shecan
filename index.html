@@ -113,7 +113,7 @@ footer{margin:28px 4px 0;color:var(--tx2);font-size:.8125rem}
 <body>
 <div class="wrap">
   <h1>کانفیگ‌های رایگان V2Ray</h1>
-  <p class="lead">برای کاربران ایران · VLESS، VMess، Trojan و Shadowsocks</p>
+  <p class="lead">برای کاربران ایران · VLESS، Trojan</p>
 
   <section class="hero" aria-labelledby="hs">
     <h2 id="hs">لینک اشتراک</h2>
@@ -160,7 +160,7 @@ footer{margin:28px 4px 0;color:var(--tx2);font-size:.8125rem}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onerror="window.NOQR=1"></script>
 <script>
 const OWNER="AyhanMansur", REPO="ayhan-meli-shecan", BRANCH="main", FILE="configs.txt";
-const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`;
+const RAW=`https://raw.githubusercontent.com/AyhanMansur/ayhan-meli-shecan/refs/heads/main/configs.txt`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
@@ -248,7 +248,7 @@ function summary(){
 }
 
 $("#url").textContent=RAW;
-$("#repo").href=`https://github.com/${OWNER}/${REPO}`;$("#repo").textContent=`${OWNER}/${REPO}`;
+$("#repo").href=`https://raw.githubusercontent.com/AyhanMansur/ayhan-meli-shecan/refs/heads/main/configs.txt`;$("#repo").textContent=`${OWNER}/${REPO}`;
 $("#apps").innerHTML=[["Hiddify",`hiddify://import/${RAW}`],["v2rayNG",`v2rayng://install-config?url=${encodeURIComponent(RAW)}`],["Streisand",`streisand://import/${RAW}`]]
   .map(([n,u])=>`<a class="btn" href="${esc(u)}">${n}</a>`).join("");
 
