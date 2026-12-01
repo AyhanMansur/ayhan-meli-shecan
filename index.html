@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>کانفیگ‌های رایگان V2Ray</title>
+<meta name="description" content="کانفیگ‌های رایگان V2Ray برای کاربران ایران: VLESS، VMess، Trojan و Shadowsocks">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E🛡️%3C/text%3E%3C/svg%3E">
+<style>
+/* Semantic tokens. One colour, one meaning: teal = actions and the hero only. */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --tx:#14212B; --tx2:#55636F; --line:#D9DEE3;
+  --ac:#0F766E; --on-ac:#FFFFFF; --hero:#0F766E; --hero-tx2:#E6F4F2; --fill:#EEF1F4;
+  --dock:rgba(255,255,255,.82);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0B1317; --surface:#131E24; --tx:#E8EEF2; --tx2:#9AA9B4; --line:#24323A;
+  --ac:#2DD4BF; --on-ac:#04201C; --hero:#0D4F4A; --hero-tx2:#D2EFEB; --fill:#1B2A31;
+  --dock:rgba(19,30,36,.82);
+}}
+@media(prefers-reduced-transparency:reduce){:root{--dock:var(--surface)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
+h1{font-size:2.125rem;line-height:1.2;margin:8px 0 4px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.25rem;margin:0;font-weight:700}
+.lead{color:var(--tx2);margin:0 0 20px}
+small,.sm{font-size:.8125rem;color:var(--tx2)}
+
+/* Buttons: 44pt minimum hit area */
+.btn{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:12px;font:inherit;font-weight:600;font-size:1rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;
+  background:var(--fill);color:var(--tx);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ac);color:var(--on-ac)}
+.btn.ghost{background:transparent;color:var(--ac)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* The one bold thing: the tile-glazed connection card */
+.hero{background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='11' y='11' width='34' height='34'/%3E%3Crect x='11' y='11' width='34' height='34' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  color:#fff;border-radius:22px;padding:22px 18px 18px}
+.hero p{margin:0;color:var(--hero-tx2)}
+.hero .url{direction:ltr;text-align:left;font:.8125rem ui-monospace,Menlo,Consolas,monospace;color:var(--hero-tx2);
+  background:rgba(0,0,0,.18);border-radius:10px;padding:9px 12px;margin:14px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .btn{width:100%;min-height:52px;background:#fff;color:var(--hero);font-size:1.0625rem}
+.hero .btn:focus-visible{outline-color:#fff}
+
+/* Grouped sections */
+.group{background:var(--surface);border-radius:16px;margin-top:16px;overflow:hidden}
+.group .pad{padding:14px 16px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 16px}
+.apps .btn{padding:0 8px}
+details{border-top:1px solid var(--line)}
+summary{min-height:48px;display:flex;align-items:center;padding:0 16px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"‹";margin-inline-start:auto;color:var(--tx2);font-size:1.4rem;transition:transform .15s}
+details[open] summary:after{transform:rotate(-90deg)}
+ol{margin:0;padding:0 36px 14px 16px;color:var(--tx2)}
+ol li{margin:6px 0}
+
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 4px 10px}
+.field{display:block;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--surface);color:var(--tx);
+  font:inherit;padding:0 14px;margin-bottom:10px}
+.field::placeholder{color:var(--tx2)}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--surface);color:var(--tx);font:inherit;font-size:.9375rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);font-weight:600}
+
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.info{flex:1;min-width:0}
+.nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:.8125rem;color:var(--tx2);display:flex;gap:8px;align-items:center;direction:ltr;justify-content:flex-end}
+.tag{background:var(--fill);border-radius:6px;padding:0 7px;font-weight:600;font-size:.75rem;color:var(--tx)}
+.host{font:.8125rem ui-monospace,Menlo,Consolas,monospace;color:var(--tx2);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .btn{min-height:44px}
+.tools{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 0}
+
+.msg{padding:28px 20px;text-align:center;color:var(--tx2)}
+.msg b{display:block;color:var(--tx);margin-bottom:4px;font-size:1.0625rem}
+.msg .btn{margin-top:14px}
+.sk{height:64px;margin:0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.sk:first-child{border-top:0}
+.sk:before{content:"";position:absolute;inset:16px 16px;border-radius:8px;background:var(--fill);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+
+/* Floating functional layer: the only translucent element */
+.dock{position:fixed;inset:auto 0 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:var(--dock);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.dock.show{transform:none}
+.dock .btn{width:100%;min-height:50px}
+@media(min-width:641px){.dock{display:none}}
+
+dialog{border:0;border-radius:22px;background:var(--surface);color:var(--tx);padding:20px;width:min(340px,92vw);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#qr{background:#fff;border-radius:12px;padding:10px;margin:14px 0}
+#qr svg{width:100%;height:auto;display:block}
+footer{margin:28px 4px 0;color:var(--tx2);font-size:.8125rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>کانفیگ‌های رایگان V2Ray</h1>
+  <p class="lead">برای کاربران ایران · VLESS، VMess، Trojan و Shadowsocks</p>
+
+  <section class="hero" aria-labelledby="hs">
+    <h2 id="hs">لینک اشتراک</h2>
+    <p id="count">در حال بارگذاری…</p>
+    <div class="url" id="url" dir="ltr"></div>
+    <button class="btn" id="cSub">کپی لینک اشتراک</button>
+  </section>
+
+  <section class="group" aria-label="افزودن به برنامه">
+    <div class="pad"><b>افزودن مستقیم به برنامه</b><br><small>برنامه‌ی نصب‌شده روی گوشی باز می‌شود.</small></div>
+    <div class="apps" id="apps"></div>
+    <details>
+      <summary>راهنمای اتصال</summary>
+      <ol>
+        <li>«کپی لینک اشتراک» را بزنید.</li>
+        <li>برنامه را باز کنید و گزینه‌ی افزودن اشتراک را انتخاب کنید.</li>
+        <li>لینک را بچسبانید و به‌روزرسانی را بزنید، سپس وصل شوید.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div class="head"><h2>کانفیگ‌های تکی</h2><small id="sum"></small></div>
+  <input class="field" id="q" type="search" placeholder="جستجو در نام، آدرس یا پورت" aria-label="جستجو در کانفیگ‌ها">
+  <div class="seg" id="seg" role="group" aria-label="فیلتر پروتکل"></div>
+
+  <div class="group"><ul class="rows" id="list" aria-live="off"></ul></div>
+  <div class="tools"><button class="btn ghost" id="cAll">کپی همه</button><button class="btn ghost" id="dl">دانلود فایل</button></div>
+
+  <footer>
+    این کانفیگ‌ها عمومی‌اند؛ برای کارهای حساس (بانکی، ورود به حساب‌های مهم) به آن‌ها اعتماد نکنید.
+    <br><a id="repo" target="_blank" rel="noopener"></a>
+  </footer>
+</div>
+
+<div class="dock" id="dock"><button class="btn pri" id="cSub2">کپی لینک اشتراک</button></div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<dialog id="dlg" aria-labelledby="dn">
+  <b id="dn"></b>
+  <div id="qr"></div>
+  <button class="btn" id="dc" style="width:100%">بستن</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onerror="window.NOQR=1"></script>
+<script>
+const OWNER="AyhanMansur", REPO="ayhan-meli-shecan", BRANCH="main", FILE="configs.txt";
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILE}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))};
+const PN={vless:"VLESS",vmess:"VMess",trojan:"Trojan",ss:"SS",hysteria:"Hysteria",hysteria2:"Hysteria"};
+const fa=n=>Number(n).toLocaleString("fa-IR");
+const QRI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>';
+let all=[],filter="all",q="",updated="",status="loading";
+
+function parse(link){
+  const proto=link.split("://")[0].toLowerCase(), o={link,proto,name:"",host:"",port:"",net:"",sec:""};
+  try{
+    if(proto==="vmess"){const d=JSON.parse(b64d(link.slice(8)));Object.assign(o,{name:d.ps||"",host:d.add||"",port:d.port||"",net:d.net||"",sec:d.tls||""})}
+    else if(proto==="ss"){
+      const [b,f]=link.slice(5).split("#");o.name=f?decodeURIComponent(f):"";
+      const s=b.includes("@")?b:b64d(b.split("?")[0]),hp=(s.split("@")[1]||"").split("?")[0],i=hp.lastIndexOf(":");
+      o.host=hp.slice(0,i);o.port=hp.slice(i+1);
+    }else{const u=new URL(link);Object.assign(o,{host:u.hostname,port:u.port,name:decodeURIComponent(u.hash.slice(1)),net:u.searchParams.get("type")||"",sec:u.searchParams.get("security")||""})}
+  }catch(e){}
+  if(!o.name)o.name=`${PN[proto]||proto} · ${o.host||"config"}`;
+  return o;
+}
+async function load(){
+  const bust="?t="+Date.now();
+  for(const url of [FILE+bust,RAW+bust]){
+    try{
+      const r=await fetch(url,{cache:"no-store"});if(!r.ok)continue;
+      updated=r.headers.get("last-modified")||"";
+      let t=(await r.text()).trim();
+      if(!/:\/\//.test(t)&&t.length>20){try{t=b64d(t)}catch{}}
+      const seen=new Set();
+      all=t.split(/\r?\n/).map(l=>l.trim()).filter(l=>/^[a-z0-9]+:\/\//i.test(l)&&!seen.has(l)&&seen.add(l)).map(parse);
+      return "ok";
+    }catch(e){}
+  }
+  return "error";
+}
+
+/* Feedback stays in the interface: the button itself confirms, no alert. */
+const live=m=>{$("#live").textContent="";setTimeout(()=>$("#live").textContent=m,30)};
+async function copy(text,btn,done="کپی شد ✓"){
+  try{await navigator.clipboard.writeText(text)}
+  catch{const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  if(btn){const old=btn.textContent;btn.textContent=done;setTimeout(()=>btn.textContent=old,1600)}
+  live(done);
+}
+function showQR(i){
+  if(window.NOQR||typeof qrcode==="undefined"){live("نمایش QR در این شبکه در دسترس نیست. از دکمه‌ی کپی استفاده کنید.");return}
+  try{
+    const qr=qrcode(0,"L");qr.addData(all[i].link);qr.make();
+    $("#qr").innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true});
+    $("#dn").textContent=all[i].name;$("#dlg").showModal();
+  }catch(e){live("این کانفیگ برای QR بیش از حد طولانی است. آن را کپی کنید.")}
+}
+
+function view(){
+  const s=q.trim().toLowerCase();
+  return all.map((c,i)=>({c,i})).filter(({c})=>{
+    const p=c.proto==="hysteria2"?"hysteria":c.proto;
+    return (filter==="all"||p===filter)&&(!s||`${c.name} ${c.host} ${c.port} ${c.net}`.toLowerCase().includes(s));
+  });
+}
+function render(){
+  const L=$("#list");
+  if(status==="loading"){L.innerHTML='<li class="sk"></li>'.repeat(4);return}
+  if(status==="error"){L.innerHTML=`<li class="msg"><b>فایل کانفیگ‌ها خوانده نشد</b>اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.<br><button class="btn pri" id="retry">تلاش دوباره</button></li>`;return}
+  if(!all.length){L.innerHTML=`<li class="msg"><b>هنوز کانفیگی منتشر نشده</b>کمی بعد دوباره سر بزنید.</li>`;return}
+  const v=view();
+  L.innerHTML=v.length?v.map(({c,i})=>`
+    <li class="row">
+      <div class="info">
+        <div class="nm" title="${esc(c.name)}">${esc(c.name)}</div>
+        <div class="sub"><span class="tag">${esc(PN[c.proto]||c.proto)}</span>${[c.net,c.sec].filter(Boolean).map(esc).join(" · ")}</div>
+        <div class="host">${esc(c.host)}${c.port?":"+esc(c.port):""}</div>
+      </div>
+      <button class="btn" data-copy="${i}" aria-label="کپی کانفیگ ${esc(c.name)}">کپی</button>
+      <button class="btn" data-qr="${i}" aria-label="نمایش QR برای ${esc(c.name)}">${QRI}</button>
+    </li>`).join(""):`<li class="msg"><b>موردی پیدا نشد</b>عبارت جستجو یا فیلتر را تغییر دهید.</li>`;
+}
+function summary(){
+  const n={};all.forEach(c=>{const k=c.proto==="hysteria2"?"hysteria":c.proto;n[k]=(n[k]||0)+1});
+  $("#count").textContent=status==="ok"?`${fa(all.length)} کانفیگ آماده‌ی استفاده${updated?" · به‌روزرسانی "+new Date(updated).toLocaleDateString("fa-IR"):""}`:"";
+  $("#sum").textContent=Object.entries(n).map(([k,v])=>`${PN[k]||k} ${fa(v)}`).join(" · ");
+  $("#seg").innerHTML=[["all","همه"],...Object.keys(n).map(k=>[k,PN[k]||k])]
+    .map(([k,t])=>`<button data-f="${esc(k)}" aria-pressed="${k===filter}">${esc(t)}</button>`).join("");
+}
+
+$("#url").textContent=RAW;
+$("#repo").href=`https://github.com/${OWNER}/${REPO}`;$("#repo").textContent=`${OWNER}/${REPO}`;
+$("#apps").innerHTML=[["Hiddify",`hiddify://import/${RAW}`],["v2rayNG",`v2rayng://install-config?url=${encodeURIComponent(RAW)}`],["Streisand",`streisand://import/${RAW}`]]
+  .map(([n,u])=>`<a class="btn" href="${esc(u)}">${n}</a>`).join("");
+
+$("#cSub").onclick=e=>copy(RAW,e.currentTarget);
+$("#cSub2").onclick=e=>copy(RAW,e.currentTarget);
+$("#cAll").onclick=e=>all.length?copy(all.map(c=>c.link).join("\n"),e.currentTarget,"همه کپی شد ✓"):live("کانفیگی برای کپی وجود ندارد");
+$("#dl").onclick=()=>{
+  if(!all.length)return live("کانفیگی برای دانلود وجود ندارد");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([all.map(c=>c.link).join("\n")+"\n"],{type:"text/plain"}));
+  a.download="v2ray-configs.txt";a.click();URL.revokeObjectURL(a.href);
+};
+$("#q").oninput=e=>{q=e.target.value;render()};
+$("#seg").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;summary();render()};
+$("#list").onclick=e=>{
+  const c=e.target.closest("[data-copy]"),r=e.target.closest("[data-qr]");
+  if(c)copy(all[+c.dataset.copy].link,c);else if(r)showQR(+r.dataset.qr);
+  else if(e.target.id==="retry")boot();
+};
+$("#dc").onclick=()=>$("#dlg").close();
+$("#dlg").onclick=e=>{if(e.target.id==="dlg")e.target.close()};
+
+/* Keep the primary action reachable on phones once the hero scrolls away. */
+new IntersectionObserver(([e])=>$("#dock").classList.toggle("show",!e.isIntersecting&&all.length>0),{threshold:0}).observe($("#cSub"));
+
+async function boot(){status="loading";summary();render();status=await load();summary();render()}
+boot();
+</script>
+</body>
+</html>
