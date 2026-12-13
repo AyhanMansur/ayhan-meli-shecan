@@ -9,19 +9,11 @@
         "tag": "dns_proxy",
         "type": "tcp",
         "server": "1.1.1.1",
-        "detour": "🍁🕹️📟 𝐀𝐲𝐡𝐚𝐧𝐗-𝐅𝐫𝐞𝐞𝐝𝐨𝐦.👾🛡 ⚔️ 🔄"
+        "detour": "🔄 𝐔𝐩𝐝𝐚𝐭𝐞 𝐃𝐚𝐢𝐥𝐲"
       },
       {
         "tag": "dns_direct",
         "type": "local"
-      }
-    ],
-    "rules": [
-      {
-        "domain_suffix": [
-          ".ir"
-        ],
-        "server": "dns_direct"
       }
     ],
     "final": "dns_proxy"
@@ -33,9 +25,9 @@
       "address": [
         "172.19.0.1/30"
       ],
-      "mtu": 1500,
+      "mtu": 1420,
       "auto_route": true,
-      "strict_route": false,
+      "strict_route": true,
       "stack": "system"
     }
   ],
@@ -51,7 +43,7 @@
         "🇧🇿 𝐁𝐞𝐥𝐢𝐳𝐞",
         "🇨🇳 𝐂𝐡𝐢𝐧𝐚",
         "🇷🇺 𝐑𝐮𝐬𝐬𝐢𝐚",
-        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
         "🇳🇱 𝐍𝐞𝐭𝐡𝐞𝐫𝐥𝐚𝐧𝐝𝐬",
         "🇹🇷 𝐓𝐮𝐫𝐤𝐞𝐲",
         "🇬🇷 𝐆𝐫𝐞𝐞𝐜𝐞",
@@ -59,7 +51,18 @@
         "🇯🇲 𝐉𝐚𝐦𝐢𝐜𝐚",
         "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬",
         "🇨🇦 𝐂𝐚𝐧𝐚𝐝𝐚",
-        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥"
+        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥",
+        "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+        "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+        "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+        "🇴🇲 𝐎𝐦𝐚𝐧",
+        "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+        "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+        "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧"
       ],
       "interrupt_exist_connections": true
     },
@@ -73,7 +76,7 @@
         "🇧🇿 𝐁𝐞𝐥𝐢𝐳𝐞",
         "🇨🇳 𝐂𝐡𝐢𝐧𝐚",
         "🇷🇺 𝐑𝐮𝐬𝐬𝐢𝐚",
-        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
         "🇳🇱 𝐍𝐞𝐭𝐡𝐞𝐫𝐥𝐚𝐧𝐝𝐬",
         "🇹🇷 𝐓𝐮𝐫𝐤𝐞𝐲",
         "🇬🇷 𝐆𝐫𝐞𝐞𝐜𝐞",
@@ -81,7 +84,18 @@
         "🇯🇲 𝐉𝐚𝐦𝐢𝐜𝐚",
         "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬",
         "🇨🇦 𝐂𝐚𝐧𝐚𝐝𝐚",
-        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥"
+        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥",
+        "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+        "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+        "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+        "🇴🇲 𝐎𝐦𝐚𝐧",
+        "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+        "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+        "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧"
       ],
       "interrupt_exist_connections": true
     },
@@ -95,7 +109,7 @@
         "🇧🇿 𝐁𝐞𝐥𝐢𝐳𝐞",
         "🇨🇳 𝐂𝐡𝐢𝐧𝐚",
         "🇷🇺 𝐑𝐮𝐬𝐬𝐢𝐚",
-        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
         "🇳🇱 𝐍𝐞𝐭𝐡𝐞𝐫𝐥𝐚𝐧𝐝𝐬",
         "🇹🇷 𝐓𝐮𝐫𝐤𝐞𝐲",
         "🇬🇷 𝐆𝐫𝐞𝐞𝐜𝐞",
@@ -103,7 +117,18 @@
         "🇯🇲 𝐉𝐚𝐦𝐢𝐜𝐚",
         "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬",
         "🇨🇦 𝐂𝐚𝐧𝐚𝐝𝐚",
-        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥"
+        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥",
+        "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+        "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+        "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+        "🇴🇲 𝐎𝐦𝐚𝐧",
+        "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+        "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+        "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧"
       ],
       "interrupt_exist_connections": true
     },
@@ -117,7 +142,7 @@
         "🇧🇿 𝐁𝐞𝐥𝐢𝐳𝐞",
         "🇨🇳 𝐂𝐡𝐢𝐧𝐚",
         "🇷🇺 𝐑𝐮𝐬𝐬𝐢𝐚",
-        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
         "🇳🇱 𝐍𝐞𝐭𝐡𝐞𝐫𝐥𝐚𝐧𝐝𝐬",
         "🇹🇷 𝐓𝐮𝐫𝐤𝐞𝐲",
         "🇬🇷 𝐆𝐫𝐞𝐞𝐜𝐞",
@@ -125,7 +150,18 @@
         "🇯🇲 𝐉𝐚𝐦𝐢𝐜𝐚",
         "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬",
         "🇨🇦 𝐂𝐚𝐧𝐚𝐝𝐚",
-        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥"
+        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥",
+        "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+        "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+        "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+        "🇴🇲 𝐎𝐦𝐚𝐧",
+        "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+        "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+        "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧"
       ],
       "interrupt_exist_connections": true
     },
@@ -138,7 +174,7 @@
         "🇧🇿 𝐁𝐞𝐥𝐢𝐳𝐞",
         "🇨🇳 𝐂𝐡𝐢𝐧𝐚",
         "🇷🇺 𝐑𝐮𝐬𝐬𝐢𝐚",
-        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+        "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
         "🇳🇱 𝐍𝐞𝐭𝐡𝐞𝐫𝐥𝐚𝐧𝐝𝐬",
         "🇹🇷 𝐓𝐮𝐫𝐤𝐞𝐲",
         "🇬🇷 𝐆𝐫𝐞𝐞𝐜𝐞",
@@ -146,7 +182,18 @@
         "🇯🇲 𝐉𝐚𝐦𝐢𝐜𝐚",
         "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬",
         "🇨🇦 𝐂𝐚𝐧𝐚𝐝𝐚",
-        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥"
+        "🇧🇷 𝐁𝐫𝐚𝐳𝐢𝐥",
+        "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+        "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+        "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+        "🇴🇲 𝐎𝐦𝐚𝐧",
+        "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+        "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+        "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+        "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+        "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m0s",
@@ -228,7 +275,7 @@
     },
     {
       "type": "trojan",
-      "tag": "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐢𝐣𝐚𝐧",
+      "tag": "🇦🇿 𝐀𝐳𝐞𝐫𝐛𝐚𝐣𝐚𝐧",
       "server": "panel.ayhanxdevlopper.kdns.fr",
       "server_port": 8080,
       "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
@@ -351,6 +398,193 @@
           "Host": "panel.ayhanxdevlopper.kdns.fr"
         }
       }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇪🇬 𝐄𝐠𝐲𝐩𝐭 (𝐈𝐏)",
+      "server": "141.101.120.74",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-0",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇱🇧 𝐋𝐞𝐛𝐚𝐧𝐨𝐧",
+      "server": "panel.ayhanxdevlopper.kdns.fr",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-1",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇶🇦 𝐐𝐚𝐭𝐚𝐫",
+      "server": "panel.ayhanxdevlopper.kdns.fr",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-6",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇴🇲 𝐎𝐦𝐚𝐧",
+      "server": "panel.ayhanxdevlopper.kdns.fr",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-11",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇮🇱 𝐈𝐬𝐫𝐚𝐞𝐥",
+      "server": "panel.ayhanxdevlopper.kdns.fr",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-12",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲",
+      "server": "panel.ayhanxdevlopper.kdns.fr",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-a6ed51c3d2e5",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/a6ed51c3d2e5/loc-13",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚",
+      "server": "141.101.120.74",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-1e90e144550b",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/1e90e144550b",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇧🇬 𝐁𝐮𝐥𝐠𝐚𝐫𝐢𝐚 (𝐓𝐋𝐒)",
+      "server": "gatway.ayhandevlopper.kdns.fr",
+      "server_port": 443,
+      "password": "50414e45-4c5f-5a45-5553-1e90e144550b",
+      "tls": {
+        "enabled": true,
+        "server_name": "panel.ayhanxdevlopper.kdns.fr",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/1e90e144550b",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇺🇸 𝐔𝐧𝐢𝐭𝐞𝐝 𝐒𝐭𝐚𝐭𝐞𝐬 (𝐓𝐋𝐒)",
+      "server": "gatway.ayhandevlopper.kdns.fr",
+      "server_port": 443,
+      "password": "50414e45-4c5f-5a45-5553-1e90e144550b",
+      "tls": {
+        "enabled": true,
+        "server_name": "panel.ayhanxdevlopper.kdns.fr",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/1e90e144550b/loc-1",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇳🇴 𝐍𝐨𝐫𝐰𝐚𝐲 2⃣",
+      "server": "gatway.ayhandevlopper.kdns.fr",
+      "server_port": 443,
+      "password": "50414e45-4c5f-5a45-5553-1e90e144550b",
+      "tls": {
+        "enabled": true,
+        "server_name": "panel.ayhanxdevlopper.kdns.fr",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/1e90e144550b/loc-5",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "🇸🇪 𝐒𝐰𝐞𝐝𝐞𝐧",
+      "server": "141.101.120.74",
+      "server_port": 8080,
+      "password": "50414e45-4c5f-5a45-5553-1e90e144550b",
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/1e90e144550b/loc-0",
+        "headers": {
+          "Host": "panel.ayhanxdevlopper.kdns.fr"
+        }
+      }
     }
   ],
   "route": {
@@ -364,12 +598,6 @@
       },
       {
         "ip_is_private": true,
-        "outbound": "direct"
-      },
-      {
-        "domain_suffix": [
-          ".ir"
-        ],
         "outbound": "direct"
       }
     ],
