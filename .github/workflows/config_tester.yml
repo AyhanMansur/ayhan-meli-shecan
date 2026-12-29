@@ -37,18 +37,33 @@ jobs:
           # keep concurrency LOW + short timeouts so we don't hammer GitHub egress
           python3 xray_test.py configs.txt working_configs.txt 5 6
           echo "---- result summary ----"
-          wc -l working_configs.txt 2>/dev/null || true
+          wc -l working_configs.txt 2>/dev/null || echo "no working_configs.txt"
 
       - name: Commit working configs
         if: always()
         run: |
-          git config user.name "GitHub Actions Bot"
-          git config user.email "actions@github.com"
-          git add working_configs.txt
-          if git diff --cached --quiet; then
-            echo "No changes to working_configs.txt"
-          else
-            git commit -m "✅ update working configs [skip ci]"
-            git pull --rebase --strategy-option theirs
-            git push
-          fi
+          python3 - <<'PY'
+          import json, base64, os, urllib.request, urllib.error
+          token = os.environ["GITHUB_TOKEN"]
+          repo  = os.environ["GITHUB_REPOSITORY"]
+          branch = "main"
+          content = open("working_configs.txt","rb").read() if os.path.exists("working_configs.txt") else b""
+          b64 = base64.b64encode(content).decode()
+          def api(method, path, data=None):
+              url = f"https://api.github.com{path}"
+              hdr = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
+              payload = json.dumps(data).encode() if data is not None else None
+              req = urllib.request.Request(url, data=payload, headers=hdr, method=method)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  raw = r.read()
+                  return json.loads(raw) if raw else {}
+          try:
+              meta = api("GET", f"/repos/{repo}/contents/working_configs.txt?ref={branch}")
+              payload = {"message": "✅ update working configs [skip ci]", "content": b64,
+                         "sha": meta["sha"], "branch": branch}
+              api("PUT", f"/repos/{repo}/contents/working_configs.txt", payload)
+          except urllib.error.HTTPError:
+              payload = {"message": "✅ add working configs [skip ci]", "content": b64, "branch": branch}
+              api("PUT", f"/repos/{repo}/contents/working_configs.txt", payload)
+          print("committed working_configs.txt (%d bytes)" % len(content))
+          PY
