@@ -41,10 +41,12 @@ jobs:
 
       - name: Commit working configs
         if: always()
+        env:
+          TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import json, base64, os, urllib.request, urllib.error
-          token = os.environ["GITHUB_TOKEN"]
+          token = os.environ["TOKEN"]
           repo  = os.environ["GITHUB_REPOSITORY"]
           branch = "main"
           content = open("working_configs.txt","rb").read() if os.path.exists("working_configs.txt") else b""
