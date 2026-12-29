@@ -1,0 +1,54 @@
+name: Config Tester
+
+on:
+  # run manually (Actions tab -> Run workflow)
+  workflow_dispatch:
+  # or automatically every 30 minutes
+  schedule:
+    - cron: "*/30 * * * *"
+
+# prevent a backlog of parallel runs
+concurrency:
+  group: config-tester
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install xray
+        run: |
+          ver=$(curl -s https://api.github.com/repos/XTLS/Xray-core/releases/latest | grep -Po '"tag_name":\s*"v\K[0-9.]+' | head -1)
+          [ -z "$ver" ] && ver=24.10.22
+          curl -sLo xray.zip "https://github.com/XTLS/Xray-core/releases/download/v${ver}/xray-linux-64.zip"
+          unzip -o xray.zip -d ./bin/
+          chmod +x ./bin/xray-linux-64/xray
+          ./bin/xray-linux-64/xray version
+
+      - name: Run config tester
+        env:
+          XRAY_BIN: ./bin/xray-linux-64/xray
+        run: |
+          # keep concurrency LOW + short timeouts so we don't hammer GitHub egress
+          python3 xray_test.py configs.txt working_configs.txt 5 6
+          echo "---- result summary ----"
+          wc -l working_configs.txt || true
+
+      - name: Commit working configs
+        if: always()
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add working_configs.txt
+          # only commit if it actually changed
+          if git diff --cached --quiet; then
+            echo "No changes to working_configs.txt"
+          else
+            git commit -m "✅ update working configs [skip ci]"
+            git pull --rebase --strategy-option theirs
+            git push
+          fi
