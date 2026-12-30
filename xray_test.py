@@ -17,6 +17,7 @@ import os
 import shutil
 import signal
 import socket
+import html
 import subprocess
 import sys
 import time
@@ -139,6 +140,7 @@ def build_outbound(link):
 
 
 def test_one(link, timeout):
+    link = html.unescape(link).strip()
     try:
         outbound = build_outbound(link)
     except Exception:
@@ -188,9 +190,9 @@ def main():
     timeout = float(sys.argv[4]) if len(sys.argv) > 4 else 6.0
 
     with open(src, encoding="utf-8") as f:
-        lines = [l.strip() for l in f if l.strip() and "://" in l]
-        # strip any trailing #name tag before testing
-        lines = [l.split("#", 1)[0] if l.startswith("ss://") and "#" in l else l for l in lines]
+        lines = [html.unescape(l).strip() for l in f if l.strip() and "://" in l]
+        # strip trailing #name tag before testing
+        lines = [l.split("#", 1)[0] for l in lines]
 
     results = {}
 
