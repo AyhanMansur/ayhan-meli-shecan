@@ -41,9 +41,15 @@ jobs:
 
       - name: Commit working configs
         if: always()
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
           git add working_configs.txt
           git commit -m "✅ update working configs [skip ci]" || echo "no changes to commit"
+          # use the repo secret (your PAT) to push; the Actions bot is blocked by branch rules
+          if [ -n "$PUSH_TOKEN" ]; then
+            git remote set-url origin "https://x-access-token:***@github.com/AyhanMansur/ayhan-meli-shecan.git"
+          fi
           git push origin main
